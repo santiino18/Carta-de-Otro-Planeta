@@ -876,6 +876,15 @@ footer p{margin:6px 0 0;color:var(--tx2);font:400 13px var(--mono)}
 /* sin rebote al arrastrar en los bordes ni "imagen fantasma" */
 html,body{overscroll-behavior:none}
 img{-webkit-user-drag:none;-webkit-user-select:none;user-select:none;-webkit-touch-callout:none}
+
+/* Correcciones de franjas y cortes en iPhone */
+@media screen{
+  html{background-color:#1d1959}
+  /* el fondo sobresale por arriba y por abajo (barras de iOS) */
+  #space{top:-120px;bottom:-120px;height:auto}
+  /* la barra Bebidas/Comidas no tiene caja propia hasta quedar fija */
+  html.enhanced nav:has(#up[hidden]){background:none;border-color:transparent;box-shadow:none}
+}
 </style>
 </head>
 <body id="inicio">
