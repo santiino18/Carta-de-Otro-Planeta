@@ -90,7 +90,7 @@ button{font-family:inherit;-webkit-tap-highlight-color:transparent;touch-action:
   filter:drop-shadow(0 0 14px rgba(168,85,247,.6));animation:hov 5s ease-in-out infinite;will-change:transform}
 .hero>.tag,.hero>h1,.hero>p,.hero>.lg{position:relative;z-index:1}
 .hero .tag{font:700 12px var(--mono);letter-spacing:.18em;color:var(--g)}
-.hero h1{margin:6px 0 10px;font:800 min(13vw,60px)/.92 var(--disp);text-transform:uppercase;letter-spacing:0}
+.hero h1{margin:6px auto 10px;max-width:100%;text-align:center;font:800 min(calc((100vw - 40px)/8.3),60px)/.92 var(--disp);text-transform:uppercase;letter-spacing:0;white-space:nowrap}
 .hero h1 span{display:block;color:var(--g);text-shadow:0 0 22px rgba(182,255,0,.4)}
 .hero p{margin:0;font-size:18px;color:var(--tx);text-shadow:0 2px 10px rgba(0,0,0,.85)}
 .hero .lg{margin-top:16px;font:400 14px var(--mono);color:var(--tx2);letter-spacing:.04em}
@@ -102,9 +102,9 @@ button{font-family:inherit;-webkit-tap-highlight-color:transparent;touch-action:
 header.hero>#nave{position:absolute;left:0;top:0;width:260px;z-index:0;pointer-events:none;opacity:0;will-change:transform,opacity;
   filter:drop-shadow(0 6px 10px rgba(0,0,0,.55))}
 #nave svg{display:block;width:100%;height:auto;overflow:visible}
-header.hero>.tr{position:absolute;z-index:5;width:340px;height:9px;margin-top:-4.5px;transform-origin:0 50%;opacity:0;border-radius:9px;pointer-events:none;
+header.hero>.tr{position:absolute;z-index:0;width:340px;height:9px;margin-top:-4.5px;transform-origin:0 50%;opacity:0;border-radius:9px;pointer-events:none;
   background:linear-gradient(90deg,#fff,#B6FF00 18%,rgba(34,211,238,.6) 52%,transparent);filter:blur(1px)}
-header.hero>.fl{position:absolute;z-index:5;width:190px;height:190px;border-radius:50%;pointer-events:none;
+header.hero>.fl{position:absolute;z-index:0;width:190px;height:190px;border-radius:50%;pointer-events:none;
   background:radial-gradient(circle,rgba(255,255,255,.95),rgba(182,255,0,.7) 30%,rgba(34,211,238,.3) 55%,transparent 70%)}
 
 /* la luz también pasa por detrás del logo y del texto (copia en capa 0) */
@@ -173,9 +173,9 @@ nav{position:sticky;top:0;z-index:40;padding-top:env(safe-area-inset-top,0px);
 
 /* ---------- Carta (vista póster) ---------- */
 main{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,520px),1fr));gap:14px;padding:0 12px}
-.cover{grid-column:1/-1;margin:34px 4px 0;padding:22px 0 0;text-align:center}
+.cover{grid-column:1/-1;margin:0 4px;padding:24px 0 22px;text-align:center}
 .cover small{font:700 12px var(--mono);letter-spacing:.18em;color:var(--c)}
-.cover h2{margin:8px 0 0;font:700 clamp(30px,7vw,46px)/1 var(--mono);text-transform:uppercase;letter-spacing:.2em;text-indent:.2em;text-shadow:0 0 18px rgba(168,85,247,.75)}
+.cover h2{margin:0;padding:0;font:700 clamp(30px,7vw,46px)/1 var(--mono);text-transform:uppercase;letter-spacing:.2em;text-indent:.2em;text-align:center;text-shadow:0 0 18px rgba(168,85,247,.75)}
 
 .sec{--ov:linear-gradient(rgba(6,6,16,.56),rgba(6,6,16,.80));
   min-width:0;margin:0;padding:24px 20px 18px;border:1px solid rgba(255,255,255,.16);border-radius:4px;
@@ -264,7 +264,7 @@ footer p{margin:6px 0 0;color:var(--tx2);font:400 13px var(--mono)}
     padding:calc(34px + env(safe-area-inset-top,0px)) 32px 34px}
   .hero .logo{grid-row:1/5;grid-column:1;width:clamp(170px,20vw,240px);margin:0}
   .hero>.tag,.hero>h1,.hero>p,.hero>.lg{grid-column:2}
-  .hero h1{font-size:clamp(44px,6vw,78px)}
+  .hero h1{font-size:clamp(44px,6vw,78px);text-align:left;margin:6px 0 10px}
   .hero::after{left:calc(32px + clamp(170px,20vw,240px)/2);top:50%;margin:-150px 0 0 -150px}
 }
 
@@ -957,7 +957,7 @@ var app=$("#app"),h="",last="";
 S.forEach(function(s,i){
   var g=s[0],t=s[1],dv=s[2]?s[2].split(","):[""],note=s[3],tl=t.toLowerCase();
   var star=t==="Tragos de Otro Planeta",key=photoKey(tl),sb="",ai=0,ci=0;
-  if(g!==last){last=g;h+='<div class="cover" id="g-'+g+'"><small>// BLOQUE '+(g==="b"?"1":"2")+'</small><h2>'+(g==="b"?"Bebidas":"Comidas")+'</h2></div>'}
+  if(g!==last){last=g;h+='<div class="cover" id="g-'+g+'"><h2>'+(g==="b"?"Bebidas":"Comidas")+'</h2></div>'}
   h+='<section class="sec pb'+(i%5)+(star?" fx":"")+(t.indexOf("Nemesis")>-1?" nemsec":"")+'" id="s'+i+'" data-g="'+g+'"><div class="sh"><h3>'+(star?'<span class="spark" aria-hidden="true">✦</span> ':'')+t+'</h3>'
     +(t.indexOf("Nemesis")>-1&&NEM?'<img class="nem" src="'+NEM+'" width="300" height="238" decoding="async" alt="Nemesis Cerveza">':'')
     +(note?'<p class="note">'+note+'</p>':'')+'</div>';
